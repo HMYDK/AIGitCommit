@@ -60,6 +60,15 @@ public class SettingsUiScreenshotTest extends BasePlatformTestCase {
         });
     }
 
+    public void testRendersMorseProviderSettingsScreenshot() throws Exception {
+        writeScreenshot("settings-morse.png", configurableUI -> {
+            configurableUI.getClientComboBox().setSelectedItem(Constants.Morse);
+            configurableUI.getLanguageComboBox().setSelectedItem("English");
+            assertTrue("Morse uses the OpenAI chat-completions format, so reasoning_effort stays available",
+                    configurableUI.getReasoningEffortComboBox().isEnabled());
+        });
+    }
+
     private void writeScreenshot(String fileName, Consumer<ApiKeyConfigurableUI> customizer) throws Exception {
         File outputDir = screenshotDirectory();
         AtomicReference<BufferedImage> imageRef = new AtomicReference<>();

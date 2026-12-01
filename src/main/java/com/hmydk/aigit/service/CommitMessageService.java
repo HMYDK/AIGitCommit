@@ -10,6 +10,7 @@ import com.hmydk.aigit.service.impl.CloudflareWorkersAIService;
 import com.hmydk.aigit.service.impl.DeepSeekAPIService;
 import com.hmydk.aigit.service.impl.GeminiService;
 import com.hmydk.aigit.service.impl.KimiService;
+import com.hmydk.aigit.service.impl.MorseService;
 import com.hmydk.aigit.service.impl.OllamaService;
 import com.hmydk.aigit.service.impl.OpenAIAPIService;
 import com.hmydk.aigit.service.impl.OpenAICompatibleService;
@@ -134,6 +135,7 @@ public class CommitMessageService {
             case Constants.VolcEngine -> new VolcEngineService();
             case Constants.OpenRouter -> new OpenRouterService();
             case Constants.OrcaRouter -> new OrcaRouterService();
+            case Constants.Morse -> new MorseService();
             case Constants.Kimi -> new KimiService();
             default -> throw new IllegalArgumentException("Invalid LLM client: " + selectedClient);
         };
