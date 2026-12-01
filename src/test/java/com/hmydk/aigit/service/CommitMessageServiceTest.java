@@ -64,6 +64,23 @@ class CommitMessageServiceTest {
     }
 
     @Test
+    void providesMorseDefaults() {
+        assertTrue(List.of(Constants.LLM_CLIENTS).contains("Morse"));
+        assertArrayEquals(
+                new String[]{"deepseek/deepseek-v4.1-flash", "z-ai/glm-5.3-flash", "qwen/qwen3-coder"},
+                Constants.CLIENT_MODULES.get("Morse")
+        );
+        assertEquals("https://inference.trymorse.ai/v1/chat/completions",
+                Constants.moduleConfigs.get("Morse").getUrl());
+        assertEquals("https://trymorse.ai/inference", Constants.CLIENT_HELP_URLS.get("Morse"));
+    }
+
+    @Test
+    void resolvesMorseService() {
+        assertEquals("MorseService", CommitMessageService.getAIService("Morse").getClass().getSimpleName());
+    }
+
+    @Test
     void keepsFullModeForSmallChanges() throws Exception {
         CommitContext context = createContext(1, 4, 16);
 
