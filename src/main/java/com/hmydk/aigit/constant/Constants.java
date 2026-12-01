@@ -126,11 +126,12 @@ public class Constants {
     public static final String SiliconFlow = "SiliconFlow(Model Hub)";
     public static final String OpenRouter = "OpenRouter";
     public static final String OrcaRouter = "OrcaRouter";
+    public static final String Morse = "Morse";
     public static final String CloudflareWorkersAI = "Cloudflare Workers AI";
     public static final String VolcEngine = "火山引擎(VolcEngine)";
     public static final String Kimi = "Kimi(Moonshot AI)";
     public static final String[] LLM_CLIENTS = {
-            Gemini, Anthropic, DeepSeek, OpenAI_API, OpenAI_Compatible, OpenRouter, OrcaRouter, Ollama,
+            Gemini, Anthropic, DeepSeek, OpenAI_API, OpenAI_Compatible, OpenRouter, OrcaRouter, Morse, Ollama,
             阿里云百炼, SiliconFlow, VolcEngine, CloudflareWorkersAI, Kimi
     };
 
@@ -155,6 +156,7 @@ public class Constants {
                     "qwen/qwen3.6-plus", "kimi/kimi-k2.6", "minimax/minimax-m2.7", "z-ai/glm-5.1"
             });
             put(Kimi, new String[]{"kimi-latest", "kimi-k2-0905-preview", "kimi-k1.5-preview", "moonshot-v1-8k", "moonshot-v1-32k", "moonshot-v1-128k"});
+            put(Morse, new String[]{"deepseek/deepseek-v4.1-flash", "z-ai/glm-5.3-flash", "qwen/qwen3-coder"});
         }
     };
 
@@ -174,6 +176,7 @@ public class Constants {
             put(OpenRouter, new ApiKeySettings.ModuleConfig("https://openrouter.ai/api/v1/chat/completions", ""));
             put(OrcaRouter, new ApiKeySettings.ModuleConfig("https://api.orcarouter.ai/v1/chat/completions", ""));
             put(Kimi, new ApiKeySettings.ModuleConfig("https://api.moonshot.cn/v1/chat/completions", ""));
+            put(Morse, new ApiKeySettings.ModuleConfig("https://inference.trymorse.ai/v1/chat/completions", ""));
         }
     };
 
@@ -191,6 +194,7 @@ public class Constants {
             put(Constants.OpenRouter, "https://openrouter.ai/settings/keys");
             put(Constants.OrcaRouter, "https://docs.orcarouter.ai/introduction");
             put(Constants.Kimi, "https://platform.moonshot.cn/console/api-keys");
+            put(Constants.Morse, "https://trymorse.ai/inference");
         }
     };
 
@@ -243,6 +247,11 @@ public class Constants {
                     "<li>Get your API key from <a href='https://platform.moonshot.cn/console/api-keys'>platform.moonshot.cn</a></li>" +
                     "<li>Current models include: kimi-latest, kimi-k2-0905-preview, kimi-k1.5-preview</li>" +
                     "<li>Kimi is optimized for Chinese language understanding and conversation</li>" +
+                    "</html>";
+            case Morse -> "<html>" +
+                    "<li>Get your API key from <a href='https://trymorse.ai/inference'>trymorse.ai</a>.</li>" +
+                    "<li>Morse serves open-weight models through an OpenAI-compatible chat-completions API.</li>" +
+                    "<li>See the <a href='https://trymorse.ai/inference/docs'>Morse API documentation</a> for the model catalogue.</li>" +
                     "</html>";
             default -> "";
         };

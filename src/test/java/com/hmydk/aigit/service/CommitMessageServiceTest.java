@@ -10,6 +10,7 @@ import com.hmydk.aigit.context.FileChange;
 import com.hmydk.aigit.context.FileChangeType;
 import com.hmydk.aigit.context.ProjectInfo;
 import com.hmydk.aigit.service.impl.AnthropicService;
+import com.hmydk.aigit.service.impl.MorseService;
 import com.hmydk.aigit.service.impl.OrcaRouterService;
 import org.junit.jupiter.api.Test;
 
@@ -65,19 +66,19 @@ class CommitMessageServiceTest {
 
     @Test
     void providesMorseDefaults() {
-        assertTrue(List.of(Constants.LLM_CLIENTS).contains("Morse"));
+        assertTrue(List.of(Constants.LLM_CLIENTS).contains(Constants.Morse));
         assertArrayEquals(
                 new String[]{"deepseek/deepseek-v4.1-flash", "z-ai/glm-5.3-flash", "qwen/qwen3-coder"},
-                Constants.CLIENT_MODULES.get("Morse")
+                Constants.CLIENT_MODULES.get(Constants.Morse)
         );
         assertEquals("https://inference.trymorse.ai/v1/chat/completions",
-                Constants.moduleConfigs.get("Morse").getUrl());
-        assertEquals("https://trymorse.ai/inference", Constants.CLIENT_HELP_URLS.get("Morse"));
+                Constants.moduleConfigs.get(Constants.Morse).getUrl());
+        assertEquals("https://trymorse.ai/inference", Constants.CLIENT_HELP_URLS.get(Constants.Morse));
     }
 
     @Test
     void resolvesMorseService() {
-        assertEquals("MorseService", CommitMessageService.getAIService("Morse").getClass().getSimpleName());
+        assertTrue(CommitMessageService.getAIService(Constants.Morse) instanceof MorseService);
     }
 
     @Test
